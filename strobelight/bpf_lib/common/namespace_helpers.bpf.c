@@ -60,6 +60,6 @@ __hidden pid_t get_task_ns_pid(const struct task_struct* task) {
   return get_task_ns_pid_type(task, PIDTYPE_PID);
 }
 
-pid_t get_ns_pid(void) {
+__hidden pid_t get_ns_pid(void) {
   return get_task_ns_pid(NULL);
 }

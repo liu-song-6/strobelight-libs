@@ -503,7 +503,7 @@ static __always_inline bool is_entry_frame(
  * Read current PyFrameObject filename/name and update
  * stack_info->frame_ptr with pointer to next PyFrameObject
  */
-__noinline bool pystacks_get_frame_data(int pid) {
+__hidden __noinline bool pystacks_get_frame_data(int pid) {
   BPF_LIB_GET_STATE();
 
   if (state == NULL) {
@@ -1060,7 +1060,7 @@ static __always_inline int pystacks_read_stacks_task(
 // because __arg_ctx must work on aarch64 as well, where the struct name is
 // user_pt_regs.
 #ifdef STROBELIGHT_SLEEPABLE_BPF
-int pystacks_read_stacks_global(pid_t pid) {
+__hidden int pystacks_read_stacks_global(pid_t pid) {
   struct task_struct* task;
   if (get_task(pid, &task))
     return 0;
@@ -1073,7 +1073,7 @@ int pystacks_read_stacks_global(pid_t pid) {
   return ret;
 }
 #else
-int pystacks_read_stacks_global(void* ctx __arg_ctx, pid_t pid) {
+__hidden int pystacks_read_stacks_global(void* ctx __arg_ctx, pid_t pid) {
   struct task_struct* task;
   if (get_task(pid, &task))
     return 0;
@@ -1124,6 +1124,6 @@ __hidden int pystacks_read_stacks(
   return 0;
 }
 
-struct pystacks_message* pystacks_get_msg(void) {
+__hidden struct pystacks_message* pystacks_get_msg(void) {
   return bpf_map_lookup_elem(&pystacks_msg_heap, &zero);
 }

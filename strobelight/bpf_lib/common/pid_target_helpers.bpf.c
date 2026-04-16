@@ -48,6 +48,6 @@ __hidden bool profile_pid_task(pid_t pid, struct task_struct* task) {
   return true;
 }
 
-bool profile_pid(pid_t pid) {
+__hidden bool profile_pid(pid_t pid) {
   return profile_pid_task(pid, bpf_get_current_task_btf());
 };
